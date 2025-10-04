@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Élanor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0A0A0A;
+            color: #F4F4F4;
+            font-family: sans-serif;
+            padding-top: 43px;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .navdiv {
+            display: flex;
+            flex: 2 auto;
+            justify-content: space-between;
+            background-color: #0A0A0A;
+            color: #F4F4F4;
+        }
+
+        .logo>span {
+            font-size: 2.3em;
+            padding-left: 2vw;
+        }
+
+        .logo>span>a {
+            text-decoration: underline;
+            color: #F4F4F4;
+            font-family: Airstrike;
+            text-decoration-color: #D4AF37;
+        }
+
+        #logoe:hover {
+            text-decoration: none;
+        }
+
+        .navbtn>ul>li {
+            display: inline-block;
+            list-style: none;
+            padding-top: 0.6em;
+
+            font-size: 1.1em;
+        }
+
+        .navbtn>ul>li>a {
+            text-decoration: none;
+            display: inline-block;
+            color: #F4F4F4;
+            transition: transform 0.2s ease, text-decoration-color 0.3s ease;
+        }
+
+        .navbtn>ul>li>a:hover {
+            text-decoration: underline;
+            text-decoration-color: #D4AF37;
+            text-decoration-thickness: 0.3vh;
+            transform: translateY(-0.4vh);
+        }
+
+        .search {
+            padding-right: 2vw;
+            display: inline-block;
+            padding-top: 1vh;
+        }
+
+        .search>input {
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .contact-section {
+            max-width: 800px;
+            margin: 10vh auto;
+            padding: 5vh 5vw;
+            background-color: #111;
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.05);
+        }
+
+        .contact-section h2 {
+            font-size: 2.5em;
+            text-align: center;
+            color: #D4AF37;
+            margin-bottom: 2vh;
+            font-family: Georgia, serif;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 3vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5vh;
+            color: #ccc;
+            font-size: 1em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 1em;
+            border: none;
+            border-radius: 10px;
+            background-color: #1e1e1e;
+            color: #F4F4F4;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 1px solid #D4AF37;
+        }
+
+        .contact-section button {
+            width: fit-content;
+            padding: 1em 2em;
+            background-color: #D4AF37;
+            color: #0A0A0A;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-section button:hover {
+            background-color: #ebddae;
+        }
+
+        .footer {
+            background-color: #0A0A0A;
+            color: #F4F4F4;
+            padding: 4vh 10vw;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3vw;
+            align-items: start;
+        }
+
+        .footer-logo {
+            font-size: 2em;
+            font-family: 'Airstrike', sans-serif;
+            color: #D4AF37;
+        }
+
+        .footer-tagline {
+            margin-top: 1vh;
+            font-size: 0.95em;
+            color: #ccc;
+        }
+
+        .footer-nav h4,
+        .footer-newsletter h4,
+        .footer-socials h4 {
+            font-size: 1.1em;
+            margin-bottom: 1vh;
+            color: #D4AF37;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-nav ul li {
+            margin: 0.6vh 0;
+        }
+
+        .footer-nav ul li a {
+            text-decoration: none;
+            color: #F4F4F4;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav ul li a:hover {
+            color: #D4AF37;
+        }
+
+        .newsletter-input {
+            padding: 0.5em 1em;
+            border: none;
+            border-radius: 20px;
+            margin-right: 0.5em;
+            width: 70%;
+        }
+
+        .newsletter-button {
+            padding: 0.5em 1em;
+            border-radius: 20px;
+            border: none;
+            background-color: #D4AF37;
+            color: #0A0A0A;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .newsletter-button:hover {
+            background-color: #ebddae;
+        }
+
+        .social-icons a {
+            font-size: 1.5em;
+            margin-right: 1vw;
+            color: #F4F4F4;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+            color: #D4AF37;
+        }
+
+        .footer-divider {
+            margin: 4vh 0 2vh;
+            border: none;
+            border-top: 1px solid #555;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.9em;
+            color: #bbb;
+        }
+
+        .footer-bottom a {
+            color: #F4F4F4;
+            text-decoration: none;
+            margin: 0 0.5vw;
+        }
+
+        .footer-bottom a:hover {
+            color: #D4AF37;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="navdiv">
+                <div class="logo">
+                    <span><a id="logoe" style="font-family: SF Sports Night NS; color: #D4AF37 ; text-decoration: none;"
+                            href="ELANOR_HOME.html">E</a><a title="Return to Home"
+                            href="ELANOR_HOME.html">lanor</a></span>
+                </div>
+                <div class="navbtn">
+                    <ul>
+                        <li><a href="ELANOR_HOME.html">Home </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="SHOP.html">Shop </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="LOOKBOOK.html">LookBook </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="ABOUT.html">About </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a style="color: #d4af37 ;" href="CONTACT.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="search">
+                    <input type="search" placeholder="🔎 search">
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="contact-section">
+        <h2>Get in Touch</h2>
+        <form>
+            <div class="form-group">
+                <label for="name">Your Name (optional)</label>
+                <input type="text" id="name" placeholder="Jane Doe" />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" rows="5" placeholder="Type your message here..." required></textarea>
+            </div>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo-section">
+                <div class="footer-logo">Élanor</div>
+                <div class="footer-tagline">Redefining elegance for a new generation</div>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="ELANOR_HOME.html">Home</a></li>
+                    <li><a href="SHOP.html">Shop</a></li>
+                    <li><a href="LOOKBOOK.html">LookBook</a></li>
+                    <li><a href="ABOUT.html">About</a></li>
+                    <li><a href="CONTACT.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <form>
+                    <input type="email" placeholder="Your email" class="newsletter-input" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="footer-socials">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Pinterest">📌</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <span>&copy; 2025 Élanor. All rights reserved.</span>
+            <span><a href="#">Privacy Policy</a> | <a href="#">Terms</a></span>
+        </div>
+    </footer>
+</body>
+
+</html>

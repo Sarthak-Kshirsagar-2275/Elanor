@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLANOR - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            padding-top: 43px;
+        }
+
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navdiv {
+            display: flex;
+            flex: 2 auto;
+            justify-content: space-between;
+            background-color: #0A0A0A;
+            color: #F4F4F4;
+        }
+
+        .logo>span {
+            font-size: 2.3em;
+            padding-left: 2vw;
+        }
+
+        .logo>span>a {
+            text-decoration: underline;
+            color: #F4F4F4;
+            font-family: Airstrike;
+            text-decoration-color: #D4AF37;
+        }
+
+        #logoe:hover {
+            text-decoration: none;
+        }
+
+        .navbtn>ul>li {
+            display: inline-block;
+            list-style: none;
+            padding-top: 0.6em;
+
+            font-size: 1.1em;
+        }
+
+        .navbtn>ul>li>a {
+            text-decoration: none;
+            display: inline-block;
+            color: #F4F4F4;
+            transition: transform 0.2s ease, text-decoration-color 0.3s ease;
+        }
+
+        .navbtn>ul>li>a:hover {
+            text-decoration: underline;
+            text-decoration-color: #D4AF37;
+            text-decoration-thickness: 0.3vh;
+            transform: translateY(-0.4vh);
+        }
+
+        .search {
+            padding-right: 2vw;
+            display: inline-block;
+            padding-top: 1vh;
+        }
+
+        .search>input {
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url(https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1374&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
+            background-position: center;
+            background-size: cover;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .hero {
+            height: 93.7vh;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            z-index: 1;
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 5vh;
+            left: 5vw;
+            z-index: 2;
+        }
+
+        .hero>div>span {
+            font-size: 15vh;
+            color: #F4F4F4;
+        }
+
+        .hero>div>h3 {
+            font-size: 10vh;
+            font-family: sans-serif;
+            color: #F4F4F4;
+        }
+
+        .hero>div>a>button {
+            padding: 2vh;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1.2em;
+        }
+
+        .hero>div>a>button:hover {
+            background-color: #ebddae;
+        }
+
+        .collection {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            place-items: center;
+            padding-top: 10vh;
+            padding-bottom: 3vh;
+            margin: auto;
+            background-color: rgba(249, 252, 108, 0.3);
+        }
+
+        .men,
+        .women {
+            display: grid;
+            justify-content: center;
+            width: 30vw;
+        }
+
+        .men::before {
+            content: "";
+            position: absolute;
+            width: 30vw;
+            height: 70vh;
+            background-image: url(https://img.freepik.com/free-photo/young-stylish-handsome-man-suit-street_158538-10225.jpg?t=st=1746309348~exp=1746312948~hmac=d7dd2e1514ef1e8312e5566addb09abe8d9510534580c71fd0a4fa7ebc2b3638&w=740);
+            background-size: cover;
+            z-index: 0;
+        }
+
+        .women::before {
+            content: "";
+            position: absolute;
+            width: 30vw;
+            height: 70vh;
+            background-image: url(https://img.freepik.com/premium-photo/cute-teenage-girl-fashion-jacket-color-glasses_149155-189.jpg?w=740);
+            background-size: cover;
+            z-index: 0;
+        }
+
+        .men::after,
+        .women::after {
+            content: "";
+            position: absolute;
+            width: 30vw;
+            height: 70vh;
+            background-color: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+
+        .men,
+        .women {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .men-text,
+        .women-text {
+            position: relative;
+            z-index: 3;
+            color: #F4F4F4;
+            font-size: 3em;
+            top: 50vh;
+
+        }
+
+        .men-text>h1>a,
+        .women-text>h1>a {
+            text-decoration: none;
+            color: #F4F4F4;
+        }
+
+        .men-text>h1>a:hover,
+        .women-text>h1>a:hover {
+            text-decoration: underline;
+            text-decoration-color: #D4AF37;
+        }
+
+        .statement-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url(https://img.freepik.com/free-photo/rear-view-asian-woman-walking-along-street-grayscale_53876-14046.jpg?t=st=1746314244~exp=1746317844~hmac=da8e1c0142b86a9e4dce44ec28179690539ceab7e407683c4d21955a3389e220&w=900);
+            background-position: center;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .statement-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(150, 150, 150, 0.5);
+
+        }
+
+        .statement-banner {
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            height: 95vh;
+        }
+
+        .statement-banner>h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: black;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            line-height: 1.3;
+            z-index: 2;
+            position: relative;
+            max-width: 1000px;
+            top: 51vh;
+        }
+
+
+        .container {
+            background-color: #f1e2c4;
+            padding-top: 2vh;
+            padding-bottom: 1vh;
+        }
+
+        .container>h1 {
+            color: #1A1A1A;
+            font-family: sans-serif;
+        }
+
+        .product {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            padding-top: 5vh;
+            place-items: center;
+            gap: 0px;
+        }
+
+        .item {
+            height: 63vh;
+            font-family: sans-serif;
+            color: #292828;
+            box-sizing: border-box;
+            border: 1px solid #e1d6c6;
+        }
+
+        .item>a>img {
+            height: 55vh;
+            width: 25vw;
+        }
+
+        .item>h1 {
+            font-size: 1em;
+        }
+
+        .item>h3 {
+            font-size: 0.9em;
+        }
+
+        .item>p {
+            font-size: 0.7em;
+        }
+
+
+        .footer {
+            background-color: #0A0A0A;
+            color: #F4F4F4;
+            padding: 4vh 10vw;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3vw;
+            align-items: start;
+        }
+
+        .footer-logo {
+            font-size: 2em;
+            font-family: 'Airstrike', sans-serif;
+            color: #D4AF37;
+        }
+
+        .footer-tagline {
+            margin-top: 1vh;
+            font-size: 0.95em;
+            color: #ccc;
+        }
+
+        .footer-nav h4,
+        .footer-newsletter h4,
+        .footer-socials h4 {
+            font-size: 1.1em;
+            margin-bottom: 1vh;
+            color: #D4AF37;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-nav ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-nav ul li {
+            margin: 0.6vh 0;
+        }
+
+        .footer-nav ul li a {
+            text-decoration: none;
+            color: #F4F4F4;
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav ul li a:hover {
+            color: #D4AF37;
+        }
+
+        .newsletter-input {
+            padding: 0.5em 1em;
+            border: none;
+            border-radius: 20px;
+            margin-right: 0.5em;
+            width: 70%;
+        }
+
+        .newsletter-button {
+            padding: 0.5em 1em;
+            border-radius: 20px;
+            border: none;
+            background-color: #D4AF37;
+            color: #0A0A0A;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .newsletter-button:hover {
+            background-color: #ebddae;
+        }
+
+        .social-icons a {
+            font-size: 1.5em;
+            margin-right: 1vw;
+            color: #F4F4F4;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+            color: #D4AF37;
+        }
+
+        .footer-divider {
+            margin: 4vh 0 2vh;
+            border: none;
+            border-top: 1px solid #555;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.9em;
+            color: #bbb;
+        }
+
+        .footer-bottom a {
+            color: #F4F4F4;
+            text-decoration: none;
+            margin: 0 0.5vw;
+        }
+
+        .footer-bottom a:hover {
+            color: #D4AF37;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="navdiv">
+                <div class="logo">
+                    <span><a id="logoe" style="font-family: SF Sports Night NS; color: #D4AF37 ; text-decoration: none;"
+                            href="ELANOR_HOME.html">E</a><a title="Return to Home"
+                            href="ELANOR_HOME.html">lanor</a></span>
+                </div>
+                <div class="navbtn">
+                    <ul>
+                        <li><a style="color: #d4af37 ;" href="ELANOR_HOME.html">Home </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="SHOP.html">Shop </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="LOOKBOOK.html">LookBook </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="ABOUT.html">About </a>&nbsp;&nbsp;|&nbsp;</li>
+                        <li><a href="CONTACT.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="search">
+                    <input type="search" placeholder="🔎 search">
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-text">
+            <span style="font-family: SF Sports Night NS ; color: #D4AF37 ;">E</span><span id="herologol"
+                style="font-family: airstrike; text-decoration: underline; text-decoration-color: #D4AF37;">lanor</span>
+            <h3>Wear the moment</h3>
+            <a href="SHOP.html"><button>Explore Collections</button></a>
+        </div>
+    </div>
+
+    <div class="collection">
+        <div class="men">
+            <div class="men-text">
+                <h1><a href="MENS.html">Men</a></h1>
+            </div>
+        </div>
+        <div class="women">
+            <div class="women-text">
+                <h1><a href="WOMEN.html">Women</a></h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="statement-banner">
+        <h1>Redefining elegance for a new generation</h1>
+    </div>
+
+    <div class="container">
+        <div class="product">
+            <div class="item">
+                <a href=""><img
+                        src="https://static.zara.net/assets/public/9f67/6633/1aed4a0b9498/9dd8f1e630db/02812874251-e1/02812874251-e1.jpg?ts=1739894908434&w=1366"
+                        alt="product image"></a>
+                <h1>EMBROIDED MINI DRESS</h1>
+                <h3>$59.90</h3>
+                <p>New Arrival</p>
+            </div>
+            <div class="item">
+                <a href=""><img
+                        src="https://static.zara.net/assets/public/7247/923f/5c8b44fb9fdf/09c9b857d38e/03666401500-e1/03666401500-e1.jpg?ts=1746021815979&w=1366"
+                        alt="product image"></a>
+                <h1>COTTON RESORT SHIRT</h1>
+                <h3>$89.90</h3>
+                <p>New Arrival</p>
+            </div>
+            <div class="item">
+                <a href=""><img
+                        src="https://image.hm.com/assets/hm/ce/d9/ced9eecfff1d2bd86ba2c9bf51538518101fbbc0.jpg?imwidth=1536"
+                        alt="product image"></a>
+                <h1>DENIM SHORTS</h1>
+                <h3>$59.90</h3>
+                <p>New Arrival</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo-section">
+                <div class="footer-logo">Élanor</div>
+                <div class="footer-tagline">Redefining elegance for a new generation</div>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="ELANOR_HOME.html">Home</a></li>
+                    <li><a href="SHOP.html">Shop</a></li>
+                    <li><a href="LOOKBOOK.html">LookBook</a></li>
+                    <li><a href="ABOUT.html">About</a></li>
+                    <li><a href="CONTACT.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <form>
+                    <input type="email" placeholder="Your email" class="newsletter-input" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="footer-socials">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Pinterest">📌</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <span>&copy; 2025 Élanor. All rights reserved.</span>
+            <span><a href="#">Privacy Policy</a> | <a href="#">Terms</a></span>
+        </div>
+    </footer>
+
+</body>
+
+</html>
