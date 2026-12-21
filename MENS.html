@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ÉLANOR Men — Tailored resort shirts, structured outerwear, and elevated menswear essentials.">
+    <title>ÉLANOR — Men</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="logo" href="index.html" aria-label="ÉLANOR Home">
+                <span class="logo-initial">E</span><span class="logo-rest">lanor</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="SHOP.html">Shop</a></li>
+                <li><a href="LOOKBOOK.html">Lookbook</a></li>
+                <li><a href="ABOUT.html">About</a></li>
+                <li><a href="CONTACT.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <form class="search-form" role="search" action="SHOP.html" method="get">
+                    <input class="search-input" type="search" name="q" placeholder="Search collection…" aria-label="Search collection">
+                    <button class="search-btn" type="submit" aria-label="Submit search">⌕</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="background-image: url('https://img.freepik.com/free-photo/young-stylish-handsome-man-suit-street_158538-10225.jpg?t=st=1746309348~exp=1746312948~hmac=d7dd2e1514ef1e8312e5566addb09abe8d9510534580c71fd0a4fa7ebc2b3638&w=740');">
+            <div class="hero-content">
+                <h1 class="hero-title accent-underline">Men's Collection</h1>
+                <p class="hero-subtitle">Structured tailoring meets effortless street minimalism.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#mens-catalog">Browse Pieces</a>
+                    <a class="btn btn-outline" href="WOMEN.html">Explore Women</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile-section cream" id="mens-catalog">
+            <div class="section-header">
+                <h2>Featured Menswear</h2>
+                <p>Refined essentials designed for every hour of the day.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-chips" role="group" aria-label="Filter menswear by category">
+                    <button class="filter-chip active" type="button" data-filter="all">All</button>
+                    <button class="filter-chip" type="button" data-filter="shirts">Shirts</button>
+                    <button class="filter-chip" type="button" data-filter="outerwear">Outerwear</button>
+                    <button class="filter-chip" type="button" data-filter="bottoms">Bottoms</button>
+                </div>
+                <span class="product-count" id="product-count" aria-live="polite">3 items</span>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <article class="product-card reveal" data-category="shirts" data-name="Cotton Resort Shirt relaxed mens">
+                    <div class="product-image-wrap">
+                        <img src="https://static.zara.net/assets/public/7247/923f/5c8b44fb9fdf/09c9b857d38e/03666401500-e1/03666401500-e1.jpg?ts=1746021815979&w=1366" alt="Relaxed Cotton Resort Shirt for men" loading="lazy">
+                        <span class="product-badge">New Arrival</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Shirts</span>
+                        <h3>Cotton Resort Shirt</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$89.90</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card reveal" data-category="outerwear" data-name="Street Tailored Overcoat jacket mens">
+                    <div class="product-image-wrap">
+                        <img src="https://cdn.pixabay.com/photo/2022/09/11/13/38/man-7446774_1280.jpg" alt="Street tailored menswear look" loading="lazy">
+                        <span class="product-badge">Editorial</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Outerwear</span>
+                        <h3>Street x Élanor Coat</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$185.00</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card reveal" data-category="bottoms" data-name="Denim Shorts tailored mens">
+                    <div class="product-image-wrap">
+                        <img src="https://image.hm.com/assets/hm/ce/d9/ced9eecfff1d2bd86ba2c9bf51538518101fbbc0.jpg?imwidth=1536" alt="Tailored Denim Shorts" loading="lazy">
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Bottoms</span>
+                        <h3>Denim Shorts</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$59.90</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+                <p>No menswear items matched your filter. Try selecting another category.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <div class="footer-logo">Élanor</div>
+                <p class="footer-tagline">Redefining elegance for a new generation.</p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="SHOP.html">Shop</a></li>
+                    <li><a href="LOOKBOOK.html">Lookbook</a></li>
+                    <li><a href="ABOUT.html">About</a></li>
+                    <li><a href="CONTACT.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Newsletter</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" class="newsletter-input" aria-label="Email address for newsletter" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+                <p class="newsletter-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">🐦</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">📘</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">📌</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <span>&copy; 2025 Élanor. All rights reserved.</span>
+            <span><a href="ABOUT.html">Our Story</a> · <a href="CONTACT.html">Support</a></span>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
