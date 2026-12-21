@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ÉLANOR Women — Embroidered dresses, monochrome accessories, and modern silhouettes crafted for effortless confidence.">
+    <title>ÉLANOR — Women</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="logo" href="index.html" aria-label="ÉLANOR Home">
+                <span class="logo-initial">E</span><span class="logo-rest">lanor</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="SHOP.html">Shop</a></li>
+                <li><a href="LOOKBOOK.html">Lookbook</a></li>
+                <li><a href="ABOUT.html">About</a></li>
+                <li><a href="CONTACT.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <form class="search-form" role="search" action="SHOP.html" method="get">
+                    <input class="search-input" type="search" name="q" placeholder="Search collection…" aria-label="Search collection">
+                    <button class="search-btn" type="submit" aria-label="Submit search">⌕</button>
+                </form>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" style="background-image: url('https://img.freepik.com/premium-photo/cute-teenage-girl-fashion-jacket-color-glasses_149155-189.jpg?w=740');">
+            <div class="hero-content">
+                <h1 class="hero-title accent-underline">Women's Collection</h1>
+                <p class="hero-subtitle">Poetic silhouettes crafted for bold, modern expression.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#womens-catalog">Browse Pieces</a>
+                    <a class="btn btn-outline" href="MENS.html">Explore Men</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tile-section cream" id="womens-catalog">
+            <div class="section-header">
+                <h2>Featured Womenswear</h2>
+                <p>Timeless pieces inspired by French minimalism.</p>
+            </div>
+
+            <div class="filter-bar">
+                <div class="filter-chips" role="group" aria-label="Filter womenswear by category">
+                    <button class="filter-chip active" type="button" data-filter="all">All</button>
+                    <button class="filter-chip" type="button" data-filter="dresses">Dresses</button>
+                    <button class="filter-chip" type="button" data-filter="accessories">Accessories</button>
+                    <button class="filter-chip" type="button" data-filter="fragrance">Fragrance</button>
+                </div>
+                <span class="product-count" id="product-count" aria-live="polite">3 items</span>
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <article class="product-card reveal" data-category="dresses" data-name="Embroidered Mini Dress ivory women">
+                    <div class="product-image-wrap">
+                        <img src="https://static.zara.net/assets/public/9f67/6633/1aed4a0b9498/9dd8f1e630db/02812874251-e1/02812874251-e1.jpg?ts=1739894908434&w=1366" alt="Embroidered Mini Dress in ivory" loading="lazy">
+                        <span class="product-badge">New Arrival</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Dresses</span>
+                        <h3>Embroidered Mini Dress</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$59.90</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card reveal" data-category="accessories" data-name="Noir Accessories Edit monochrome">
+                    <div class="product-image-wrap">
+                        <img src="https://media.istockphoto.com/id/839977436/photo/sexy-and-fashionable-set-of-glamour-black-and-white-accessories-for-woman.jpg?s=612x612&w=0&k=20&c=4vkKkPWEAjtLgRBm2uafFUfI4WKhBdd913vrK7qcEi0=" alt="Monochrome Noir Accessories Edit" loading="lazy">
+                        <span class="product-badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Accessories</span>
+                        <h3>Noir Accessories Edit</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$120.00</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card reveal" data-category="fragrance" data-name="Élanor No. 1 Eau de Parfum scent">
+                    <div class="product-image-wrap">
+                        <img src="https://freedesignfile.com/upload/2017/10/Luxury-premium-perfume-Stock-Photo-22.jpg" alt="Élanor No. 1 Eau de Parfum" loading="lazy">
+                        <span class="product-badge">Signature</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Fragrance</span>
+                        <h3>Élanor No. 1 Eau de Parfum</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$145.00</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+                <p>No womenswear items matched your filter. Try selecting another category.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div>
+                <div class="footer-logo">Élanor</div>
+                <p class="footer-tagline">Redefining elegance for a new generation.</p>
+            </div>
+
+            <div class="footer-nav">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="SHOP.html">Shop</a></li>
+                    <li><a href="LOOKBOOK.html">Lookbook</a></li>
+                    <li><a href="ABOUT.html">About</a></li>
+                    <li><a href="CONTACT.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Newsletter</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" class="newsletter-input" aria-label="Email address for newsletter" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+                <p class="newsletter-feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div>
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">🐦</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">📘</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">📌</a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <span>&copy; 2025 Élanor. All rights reserved.</span>
+            <span><a href="ABOUT.html">Our Story</a> · <a href="CONTACT.html">Support</a></span>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+
+</html>
