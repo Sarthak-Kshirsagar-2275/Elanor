@@ -4,374 +4,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Élanor</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Georgia', serif;
-            background-color: #f9f9f9;
-            color: #0A0A0A;
-            background-color: rgba(0, 0, 0, 0.15);
-            padding-top: 43px;
-        }
-
-        nav {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 999;
-            font-family: 'Times New Roman', Times, serif;
-        }
-
-        .navdiv {
-            display: flex;
-            flex: 2 auto;
-            justify-content: space-between;
-            background-color: #0A0A0A;
-            color: #F4F4F4;
-        }
-
-        .logo>span {
-            font-size: 2.3em;
-            padding-left: 2vw;
-        }
-
-        .logo>span>a {
-            text-decoration: underline;
-            color: #F4F4F4;
-            font-family: Airstrike;
-            text-decoration-color: #D4AF37;
-        }
-
-        #logoe:hover {
-            text-decoration: none;
-        }
-
-        .navbtn>ul>li {
-            display: inline-block;
-            list-style: none;
-            padding-top: 0.6em;
-
-            font-size: 1.1em;
-        }
-
-        .navbtn>ul>li>a {
-            text-decoration: none;
-            display: inline-block;
-            color: #F4F4F4;
-            transition: transform 0.2s ease, text-decoration-color 0.3s ease;
-        }
-
-        .navbtn>ul>li>a:hover {
-            text-decoration: underline;
-            text-decoration-color: #D4AF37;
-            text-decoration-thickness: 0.3vh;
-            transform: translateY(-0.4vh);
-        }
-
-        .search {
-            padding-right: 2vw;
-            display: inline-block;
-            padding-top: 1vh;
-        }
-
-        .search>input {
-            border-radius: 20px;
-            padding: 5px;
-        }
-
-        .hero {
-            background-image: url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb');
-            background-size: cover;
-            background-position: center;
-            height: 60vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            width: 100%;
-            height: 60%;
-            background-color: rgba(0, 0, 0, 0.4);
-            z-index: 0;
-        }
-
-        .hero h1 {
-            font-size: 4em;
-            letter-spacing: 0.1em;
-            z-index: 1;
-            padding: 1rem 2rem;
-        }
-
-        .section {
-            padding: 5vh 10vw;
-        }
-
-        .section h2 {
-            font-size: 2.5em;
-            margin-bottom: 1vh;
-        }
-
-        .philosophy {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
-        }
-
-        .philosophy div {
-            background-color: #0A0A0A;
-            color: #f4f4f4;
-            padding: 2rem;
-            border-radius: 10px;
-            font-size: 1.1em;
-        }
-
-        .cta {
-            text-align: center;
-            padding: 4vh 0;
-        }
-
-        .cta h3 {
-            font-size: 2em;
-            margin-bottom: 1vh;
-        }
-
-        .cta a {
-            text-decoration: none;
-            background-color: #0A0A0A;
-            color: #f4f4f4;
-            padding: 1rem 2rem;
-            border-radius: 30px;
-            transition: background-color 0.3s ease;
-        }
-
-        .cta a:hover {
-            background-color: #D4AF37;
-            color: #0A0A0A;
-        }
-
-        .footer {
-            background-color: #0A0A0A;
-            color: #F4F4F4;
-            padding: 4vh 10vw;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        .footer-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3vw;
-            align-items: start;
-        }
-
-        .footer-logo {
-            font-size: 2em;
-            font-family: 'Airstrike', sans-serif;
-            color: #D4AF37;
-        }
-
-        .footer-tagline {
-            margin-top: 1vh;
-            font-size: 0.95em;
-            color: #ccc;
-        }
-
-        .footer-nav h4,
-        .footer-newsletter h4,
-        .footer-socials h4 {
-            font-size: 1.1em;
-            margin-bottom: 1vh;
-            color: #D4AF37;
-            letter-spacing: 0.5px;
-        }
-
-        .footer-nav ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-nav ul li {
-            margin: 0.6vh 0;
-        }
-
-        .footer-nav ul li a {
-            text-decoration: none;
-            color: #F4F4F4;
-            transition: color 0.3s ease;
-        }
-
-        .footer-nav ul li a:hover {
-            color: #D4AF37;
-        }
-
-        .newsletter-input {
-            padding: 0.5em 1em;
-            border: none;
-            border-radius: 20px;
-            margin-right: 0.5em;
-            width: 70%;
-        }
-
-        .newsletter-button {
-            padding: 0.5em 1em;
-            border-radius: 20px;
-            border: none;
-            background-color: #D4AF37;
-            color: #0A0A0A;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .newsletter-button:hover {
-            background-color: #ebddae;
-        }
-
-        .social-icons a {
-            font-size: 1.5em;
-            margin-right: 1vw;
-            color: #F4F4F4;
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-
-        .social-icons a:hover {
-            transform: scale(1.1);
-            color: #D4AF37;
-        }
-
-        .footer-divider {
-            margin: 4vh 0 2vh;
-            border: none;
-            border-top: 1px solid #555;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            font-size: 0.9em;
-            color: #bbb;
-        }
-
-        .footer-bottom a {
-            color: #F4F4F4;
-            text-decoration: none;
-            margin: 0 0.5vw;
-        }
-
-        .footer-bottom a:hover {
-            color: #D4AF37;
-        }
-    </style>
+    <meta name="description" content="About ÉLANOR — Our story, philosophy, ethical sourcing, and pursuit of timeless modern elegance.">
+    <title>ÉLANOR — About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-    <header>
-        <nav>
-            <div class="navdiv">
-                <div class="logo">
-                    <span><a id="logoe" style="font-family: SF Sports Night NS; color: #D4AF37 ; text-decoration: none;"
-                            href="ELANOR_HOME.html">E</a><a title="Return to Home"
-                            href="ELANOR_HOME.html">lanor</a></span>
-                </div>
-                <div class="navbtn">
-                    <ul>
-                        <li><a href="ELANOR_HOME.html">Home </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a href="SHOP.html">Shop </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a href="LOOKBOOK.html">LookBook </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a style="color: #d4af37 ;" href="ABOUT.html">About </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a href="CONTACT.html">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="search">
-                    <input type="search" placeholder="🔎 search">
-                </div>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="logo" href="index.html" aria-label="ÉLANOR Home">
+                <span class="logo-initial">E</span><span class="logo-rest">lanor</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="SHOP.html">Shop</a></li>
+                <li><a href="LOOKBOOK.html">Lookbook</a></li>
+                <li><a class="active" href="ABOUT.html" aria-current="page">About</a></li>
+                <li><a href="CONTACT.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <form class="search-form" role="search" action="SHOP.html" method="get">
+                    <input class="search-input" type="search" name="q" placeholder="Search collection…" aria-label="Search collection">
+                    <button class="search-btn" type="submit" aria-label="Submit search">⌕</button>
+                </form>
             </div>
         </nav>
     </header>
 
-    <section class="hero">
-        <h1>Fashioned with purpose. Inspired by rebellion.</h1>
-    </section>
+    <main>
+        <section class="hero hero-about" style="background-image: url('https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb');">
+            <div class="hero-content">
+                <h1 class="hero-title">Fashioned with purpose. Inspired by rebellion.</h1>
+            </div>
+        </section>
 
-    <section class="section">
-        <h2>Our Story</h2>
-        <p>
-            Born from a vision to disrupt fast fashion, Élanor crafts timeless statements for the bold and the brave. Inspired by French minimalism and futuristic aesthetics, each piece is made to redefine what it means to wear confidence.
-        </p>
-    </section>
+        <section class="editorial-section reveal">
+            <h2>Our Story</h2>
+            <p>
+                Born from a vision to disrupt fast fashion, Élanor crafts timeless statements for the bold and the brave.
+                Inspired by French minimalism and futuristic aesthetics, each piece is made to redefine what it means to wear confidence.
+            </p>
+        </section>
 
-    <section class="section">
-        <h2>Our Philosophy</h2>
-        <div class="philosophy">
-            <div>✦ Design with Purpose</div>
-            <div>✦ Ethical Sourcing</div>
-            <div>✦ Elevated Minimalism</div>
-            <div>✦ Unisex Expression</div>
-        </div>
-    </section>
+        <section class="editorial-section reveal">
+            <h2>Our Philosophy</h2>
+            <div class="philosophy-grid">
+                <div class="philosophy-card">✦ Design with Purpose</div>
+                <div class="philosophy-card">✦ Ethical Sourcing</div>
+                <div class="philosophy-card">✦ Elevated Minimalism</div>
+                <div class="philosophy-card">✦ Unisex Expression</div>
+            </div>
+        </section>
 
-    <section class="section">
-        <h2>Behind the Name</h2>
-        <p>
-            Élanor is a word of poetic imagination, rooted in a dream of elegance and boldness. It stands for the light in rebellion, the beauty in edge, and the art of wearable identity.
-        </p>
-    </section>
+        <section class="editorial-section reveal">
+            <h2>Behind the Name</h2>
+            <p>
+                Élanor is a word of poetic imagination, rooted in a dream of elegance and boldness.
+                It stands for the light in rebellion, the beauty in edge, and the art of wearable identity.
+            </p>
+        </section>
 
-    <section class="section">
-        <h2>The Élanor Standard</h2>
-        <p>
-            From selecting the finest fabrics to meticulously crafting each silhouette, we pursue excellence at every stitch. Élanor isn't just a brand—it's a standard of taste, quality, and identity.
-        </p>
-    </section>
+        <section class="editorial-section reveal">
+            <h2>The Élanor Standard</h2>
+            <p>
+                From selecting the finest fabrics to meticulously crafting each silhouette, we pursue excellence at every stitch.
+                Élanor isn't just a brand — it's a standard of taste, quality, and identity.
+            </p>
+        </section>
 
-    <section class="cta">
-        <h3>Step into the world of Élanor.</h3><br>
-        <a href="SHOP.html">Explore the Collection</a>
-    </section>
+        <section class="cta-band">
+            <h2>Step into the world of Élanor.</h2>
+            <a class="btn btn-dark" href="SHOP.html">Explore the Collection</a>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-container">
-            <div class="footer-logo-section">
+            <div>
                 <div class="footer-logo">Élanor</div>
-                <div class="footer-tagline">Redefining elegance for a new generation</div>
+                <p class="footer-tagline">Redefining elegance for a new generation.</p>
             </div>
 
             <div class="footer-nav">
                 <h4>Explore</h4>
                 <ul>
-                    <li><a href="ELANOR_HOME.html">Home</a></li>
+                    <li><a href="index.html">Home</a></li>
                     <li><a href="SHOP.html">Shop</a></li>
-                    <li><a href="LOOKBOOK.html">LookBook</a></li>
+                    <li><a href="LOOKBOOK.html">Lookbook</a></li>
                     <li><a href="ABOUT.html">About</a></li>
                     <li><a href="CONTACT.html">Contact</a></li>
                 </ul>
             </div>
 
-            <div class="footer-newsletter">
+            <div>
                 <h4>Newsletter</h4>
-                <form>
-                    <input type="email" placeholder="Your email" class="newsletter-input" required>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" class="newsletter-input" aria-label="Email address for newsletter" required>
                     <button type="submit" class="newsletter-button">Subscribe</button>
                 </form>
+                <p class="newsletter-feedback" role="status" aria-live="polite"></p>
             </div>
 
-            <div class="footer-socials">
+            <div>
                 <h4>Follow Us</h4>
                 <div class="social-icons">
-                    <a href="#" title="Instagram">📷</a>
-                    <a href="#" title="Twitter">🐦</a>
-                    <a href="#" title="Facebook">📘</a>
-                    <a href="#" title="Pinterest">📌</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">🐦</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">📘</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">📌</a>
                 </div>
             </div>
         </div>
@@ -380,9 +127,11 @@
 
         <div class="footer-bottom">
             <span>&copy; 2025 Élanor. All rights reserved.</span>
-            <span><a href="#">Privacy Policy</a> | <a href="#">Terms</a></span>
+            <span><a href="ABOUT.html">Our Story</a> · <a href="CONTACT.html">Support</a></span>
         </div>
     </footer>
+
+    <script src="js/main.js" defer></script>
 </body>
 
 </html>
