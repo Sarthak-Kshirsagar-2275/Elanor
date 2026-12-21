@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+local.properties
+
+# Logs & temp files
+*.log
+npm-debug.log*
+tmp/
+
+# Build & dependencies
+node_modules/
+dist/
+build/
