@@ -4,402 +4,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shop with us - ÉLANOR</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            padding-top: 43px;
-        }
-
-        nav {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 999;
-        }
-
-        .navdiv {
-            display: flex;
-            flex: 2 auto;
-            justify-content: space-between;
-            background-color: #0A0A0A;
-            color: #F4F4F4;
-        }
-
-        .logo>span {
-            font-size: 2.3em;
-            padding-left: 2vw;
-        }
-
-        .logo>span>a {
-            text-decoration: underline;
-            color: #F4F4F4;
-            font-family: Airstrike;
-            text-decoration-color: #D4AF37;
-        }
-
-        #logoe:hover {
-            text-decoration: none;
-        }
-
-        .navbtn>ul>li {
-            display: inline-block;
-            list-style: none;
-            padding-top: 0.6em;
-
-            font-size: 1.1em;
-        }
-
-        .navbtn>ul>li>a {
-            text-decoration: none;
-            display: inline-block;
-            color: #F4F4F4;
-            transition: transform 0.2s ease, text-decoration-color 0.3s ease;
-        }
-
-        .navbtn>ul>li>a:hover {
-            text-decoration: underline;
-            text-decoration-color: #D4AF37;
-            text-decoration-thickness: 0.3vh;
-            transform: translateY(-0.4vh);
-        }
-
-        .search {
-            padding-right: 2vw;
-            display: inline-block;
-            padding-top: 1vh;
-        }
-
-        .search>input {
-            border-radius: 20px;
-            padding: 5px;
-        }
-
-        .hero {
-            height: 70vh;
-            position: relative;
-            overflow: hidden;
-            text-align: left;
-            z-index: 1;
-            font-family: sans-serif;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url(https://img.freepik.com/free-photo/stylish-happy-girl-shopping-portrait-modern-woman-with-shop-bag-laughing-smiling-satisfied_1258-119361.jpg?t=st=1746328346~exp=1746331946~hmac=9889c52afa3ca8bb06cea137573487787a83f6526968ff20d28118347f2e8dd4&w=826);
-            background-position: center;
-            background-size: cover;
-            z-index: 0;
-        }
-
-        .hero::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.3);
-            z-index: 1;
-        }
-
-        .hero-text {
-            position: absolute;
-            font-size: 6vh;
-            z-index: 2;
-            color: white;
-            bottom: 5vh;
-            left: 3vw;
-        }
-
-        .hero-text>h1 {
-            text-decoration: underline;
-            text-decoration-color: #d4af37;
-        }
-
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            place-items: center;
-            padding-top: 0.2vh;
-            padding-bottom: 0.3vh;
-            margin: auto;
-            background-color: rgba(17, 17, 17, 0.6);
-            gap: 0.2vw;
-            font-family: sans-serif;
-        }
-
-        .cloth::before {
-            content: "";
-            position: absolute;
-            width: 50vw;
-            height: 70vh;
-            background-image: url(https://media.istockphoto.com/id/851952358/photo/most-stylish-twosome.jpg?s=612x612&w=0&k=20&c=8tCOODLStLgdiUYGndbUAR_h7NSGp6ZNFBmbaBO_n3I=);
-            background-size: cover;
-            z-index: 0;
-        }
-
-        .accesory::before {
-            content: "";
-            position: absolute;
-            width: 50vw;
-            height: 70vh;
-            background-image: url(https://media.istockphoto.com/id/839977436/photo/sexy-and-fashionable-set-of-glamour-black-and-white-accessories-for-woman.jpg?s=612x612&w=0&k=20&c=4vkKkPWEAjtLgRBm2uafFUfI4WKhBdd913vrK7qcEi0=);
-            background-size: cover;
-            z-index: 0;
-        } 
-
-        .perfume::before {
-            content: "";
-            position: absolute;
-            width: 50vw;
-            height: 70vh;
-            background-image: url(https://freedesignfile.com/upload/2017/10/Luxury-premium-perfume-Stock-Photo-22.jpg);
-            background-size: cover;
-            z-index: 0;
-        }
-
-        .selfcare::before {
-            content: "";
-            position: absolute;
-            width: 50vw;
-            height: 70vh;
-            background-image: url(https://clippingpathstudio.com/wp-content/uploads/2023/11/use-negative-space-to-collaborate-with-light-and-shadow-1024x683.jpg);
-            background-size: cover;
-            z-index: 0;
-        }
-
-        .accesory::after,
-        .cloth::after,
-        .perfume::after,
-        .selfcare::after {
-            content: "";
-            position: absolute;
-            width: 50vw;
-            height: 70vh;
-            background-color: rgba(0, 0, 0, 0.4);
-            z-index: 1;
-        }
-
-        .accesory,
-        .cloth,
-        .perfume,
-        .selfcare {
-            display: grid;
-            justify-content: center;
-            width: 48vw;
-            position: relative;
-            height: 50vh;
-            overflow: hidden;
-            z-index: 2;
-        }
-
-        .text {
-            position: relative;
-            z-index: 3;
-            color: #F4F4F4;
-            font-size: 2em;
-            top: 35vh;
-        }
-
-        .text>h1>a {
-            text-decoration: none;
-            color: #F4F4F4;
-        }
-
-        .text>h1>a:hover {
-            text-decoration: underline;
-            text-decoration-color: #D4AF37;
-        }
-
-
-
-
-
-
-
-        .footer {
-            background-color: #0A0A0A;
-            color: #F4F4F4;
-            padding: 4vh 10vw;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        .footer-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3vw;
-            align-items: start;
-        }
-
-        .footer-logo {
-            font-size: 2em;
-            font-family: 'Airstrike', sans-serif;
-            color: #D4AF37;
-        }
-
-        .footer-tagline {
-            margin-top: 1vh;
-            font-size: 0.95em;
-            color: #ccc;
-        }
-
-        .footer-nav h4,
-        .footer-newsletter h4,
-        .footer-socials h4 {
-            font-size: 1.1em;
-            margin-bottom: 1vh;
-            color: #D4AF37;
-            letter-spacing: 0.5px;
-        }
-
-        .footer-nav ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .footer-nav ul li {
-            margin: 0.6vh 0;
-        }
-
-        .footer-nav ul li a {
-            text-decoration: none;
-            color: #F4F4F4;
-            transition: color 0.3s ease;
-        }
-
-        .footer-nav ul li a:hover {
-            color: #D4AF37;
-        }
-
-        .newsletter-input {
-            padding: 0.5em 1em;
-            border: none;
-            border-radius: 20px;
-            margin-right: 0.5em;
-            width: 70%;
-        }
-
-        .newsletter-button {
-            padding: 0.5em 1em;
-            border-radius: 20px;
-            border: none;
-            background-color: #D4AF37;
-            color: #0A0A0A;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .newsletter-button:hover {
-            background-color: #ebddae;
-        }
-
-        .social-icons a {
-            font-size: 1.5em;
-            margin-right: 1vw;
-            color: #F4F4F4;
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-
-        .social-icons a:hover {
-            transform: scale(1.1);
-            color: #D4AF37;
-        }
-
-        .footer-divider {
-            margin: 4vh 0 2vh;
-            border: none;
-            border-top: 1px solid #555;
-        }
-
-        .footer-bottom {
-            text-align: center;
-            font-size: 0.9em;
-            color: #bbb;
-        }
-
-        .footer-bottom a {
-            color: #F4F4F4;
-            text-decoration: none;
-            margin: 0 0.5vw;
-        }
-
-        .footer-bottom a:hover {
-            color: #D4AF37;
-        }
-    </style>
+    <meta name="description" content="Shop ÉLANOR — Explore curated clothing, accessories, perfumes, and self-care essentials.">
+    <title>ÉLANOR — Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-    <header>
-        <nav>
-            <div class="navdiv">
-                <div class="logo">
-                    <span><a id="logoe" style="font-family: SF Sports Night NS; color: #D4AF37 ; text-decoration: none;"
-                            href="index.html">E</a><a title="Return to Home"
-                            href="index.html">lanor</a></span>
-                </div>
-                <div class="navbtn">
-                    <ul>
-                        <li><a href="index.html">Home </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a style="color: #d4af37 ;" href="SHOP.html">Shop </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a href="LOOKBOOK.html">LookBook </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a href="ABOUT.html">About </a>&nbsp;&nbsp;|&nbsp;</li>
-                        <li><a href="CONTACT.html">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="search">
-                    <input type="search" placeholder="🔎 search">
-                </div>
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="logo" href="index.html" aria-label="ÉLANOR Home">
+                <span class="logo-initial">E</span><span class="logo-rest">lanor</span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a class="active" href="SHOP.html" aria-current="page">Shop</a></li>
+                <li><a href="LOOKBOOK.html">Lookbook</a></li>
+                <li><a href="ABOUT.html">About</a></li>
+                <li><a href="CONTACT.html">Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <form class="search-form" role="search" action="SHOP.html" method="get">
+                    <input class="search-input" type="search" name="q" placeholder="Search collection…" aria-label="Search collection">
+                    <button class="search-btn" type="submit" aria-label="Submit search">⌕</button>
+                </form>
             </div>
         </nav>
     </header>
 
-    <div class="hero">
-        <div class="hero-text">
-            <h1>Discover the Collection</h1>
-            <h3>Curated fashion. Crafted for you.</h3>
-        </div>
-    </div>
+    <main>
+        <section class="hero" style="background-image: url('https://img.freepik.com/free-photo/stylish-happy-girl-shopping-portrait-modern-woman-with-shop-bag-laughing-smiling-satisfied_1258-119361.jpg?t=st=1746328346~exp=1746331946~hmac=9889c52afa3ca8bb06cea137573487787a83f6526968ff20d28118347f2e8dd4&w=826');">
+            <div class="hero-content">
+                <h1 class="hero-title accent-underline">Discover the Collection</h1>
+                <p class="hero-subtitle">Curated fashion. Crafted for you.</p>
+            </div>
+        </section>
 
-    <div class="categories">
-        <div class="cloth">
-            <div class="text">
-                <h1><a href="">CLOTHING</a></h1>
+        <section class="tile-section">
+            <div class="section-header">
+                <h2>Categories</h2>
+                <p>Explore every chapter of the Élanor wardrobe.</p>
             </div>
-        </div>
-        <div class="accesory">
-            <div class="text">
-                <h1><a href="">ACCESORIES</a></h1>
+            <div class="tile-grid">
+                <a class="tile-card reveal" href="#catalog" data-filter-link="clothing" style="background-image: url('https://media.istockphoto.com/id/851952358/photo/most-stylish-twosome.jpg?s=612x612&w=0&k=20&c=8tCOODLStLgdiUYGndbUAR_h7NSGp6ZNFBmbaBO_n3I=');">
+                    <div class="tile-card-content">
+                        <p class="tile-card-eyebrow">Wardrobe</p>
+                        <h3>Clothing</h3>
+                    </div>
+                </a>
+                <a class="tile-card reveal" href="#catalog" data-filter-link="accessories" style="background-image: url('https://media.istockphoto.com/id/839977436/photo/sexy-and-fashionable-set-of-glamour-black-and-white-accessories-for-woman.jpg?s=612x612&w=0&k=20&c=4vkKkPWEAjtLgRBm2uafFUfI4WKhBdd913vrK7qcEi0=');">
+                    <div class="tile-card-content">
+                        <p class="tile-card-eyebrow">Details</p>
+                        <h3>Accessories</h3>
+                    </div>
+                </a>
+                <a class="tile-card reveal" href="#catalog" data-filter-link="perfume" style="background-image: url('https://freedesignfile.com/upload/2017/10/Luxury-premium-perfume-Stock-Photo-22.jpg');">
+                    <div class="tile-card-content">
+                        <p class="tile-card-eyebrow">Scent</p>
+                        <h3>Perfume</h3>
+                    </div>
+                </a>
+                <a class="tile-card reveal" href="#catalog" data-filter-link="selfcare" style="background-image: url('https://clippingpathstudio.com/wp-content/uploads/2023/11/use-negative-space-to-collaborate-with-light-and-shadow-1024x683.jpg');">
+                    <div class="tile-card-content">
+                        <p class="tile-card-eyebrow">Rituals</p>
+                        <h3>Self Care</h3>
+                    </div>
+                </a>
             </div>
-        </div>
-        <div class="perfume">
-            <div class="text">
-                <h1><a href="">PERFUME</a></h1>
+        </section>
+
+        <section class="tile-section cream" id="catalog">
+            <div class="section-header">
+                <h2>Featured Catalog</h2>
+                <p>Filter by category or search from the navigation bar.</p>
             </div>
-        </div>
-        <div class="selfcare">
-            <div class="text">
-                <h1><a href="">SELF CARE</a></h1>
+
+            <div class="filter-bar">
+                <div class="filter-chips" role="group" aria-label="Filter products by category">
+                    <button class="filter-chip active" type="button" data-filter="all">All</button>
+                    <button class="filter-chip" type="button" data-filter="clothing">Clothing</button>
+                    <button class="filter-chip" type="button" data-filter="accessories">Accessories</button>
+                    <button class="filter-chip" type="button" data-filter="perfume">Perfume</button>
+                    <button class="filter-chip" type="button" data-filter="selfcare">Self Care</button>
+                </div>
+                <span class="product-count" id="product-count" aria-live="polite">6 items</span>
             </div>
-        </div>
-    </div>
+
+            <div class="product-grid" id="product-grid">
+                <article class="product-card" data-category="clothing" data-name="Embroidered Mini Dress women ivory">
+                    <div class="product-image-wrap">
+                        <img src="https://static.zara.net/assets/public/9f67/6633/1aed4a0b9498/9dd8f1e630db/02812874251-e1/02812874251-e1.jpg?ts=1739894908434&w=1366" alt="Embroidered Mini Dress in ivory" loading="lazy">
+                        <span class="product-badge">New Arrival</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Clothing · Women</span>
+                        <h3>Embroidered Mini Dress</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$59.90</span>
+                            <a href="WOMEN.html">View →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="clothing" data-name="Cotton Resort Shirt men linen">
+                    <div class="product-image-wrap">
+                        <img src="https://static.zara.net/assets/public/7247/923f/5c8b44fb9fdf/09c9b857d38e/03666401500-e1/03666401500-e1.jpg?ts=1746021815979&w=1366" alt="Relaxed Cotton Resort Shirt" loading="lazy">
+                        <span class="product-badge">New Arrival</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Clothing · Men</span>
+                        <h3>Cotton Resort Shirt</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$89.90</span>
+                            <a href="MENS.html">View →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="clothing" data-name="Denim Shorts summer casual">
+                    <div class="product-image-wrap">
+                        <img src="https://image.hm.com/assets/hm/ce/d9/ced9eecfff1d2bd86ba2c9bf51538518101fbbc0.jpg?imwidth=1536" alt="Tailored Denim Shorts" loading="lazy">
+                        <span class="product-badge">Bestseller</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Clothing · Unisex</span>
+                        <h3>Denim Shorts</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$59.90</span>
+                            <a href="MENS.html">View →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="accessories" data-name="Noir Leather Set sunglasses bag">
+                    <div class="product-image-wrap">
+                        <img src="https://media.istockphoto.com/id/839977436/photo/sexy-and-fashionable-set-of-glamour-black-and-white-accessories-for-woman.jpg?s=612x612&w=0&k=20&c=4vkKkPWEAjtLgRBm2uafFUfI4WKhBdd913vrK7qcEi0=" alt="Noir monochrome accessories collection" loading="lazy">
+                        <span class="product-badge">Limited</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Accessories</span>
+                        <h3>Noir Accessories Edit</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$120.00</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="perfume" data-name="Élanor No. 1 Eau de Parfum fragrance scent">
+                    <div class="product-image-wrap">
+                        <img src="https://freedesignfile.com/upload/2017/10/Luxury-premium-perfume-Stock-Photo-22.jpg" alt="Élanor No. 1 Eau de Parfum glass bottle" loading="lazy">
+                        <span class="product-badge">Signature</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Perfume</span>
+                        <h3>Élanor No. 1 Eau de Parfum</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$145.00</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="product-card" data-category="selfcare" data-name="Botanical Body Serum skincare ritual">
+                    <div class="product-image-wrap">
+                        <img src="https://clippingpathstudio.com/wp-content/uploads/2023/11/use-negative-space-to-collaborate-with-light-and-shadow-1024x683.jpg" alt="Minimalist botanical skincare serum bottle" loading="lazy">
+                        <span class="product-badge">Essential</span>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Self Care</span>
+                        <h3>Botanical Body Serum</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$68.00</span>
+                            <a href="CONTACT.html">Inquire →</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="empty-state" id="empty-state">
+                <p>No items matched your search. Try another keyword or view all categories.</p>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
         <div class="footer-container">
-            <div class="footer-logo-section">
+            <div>
                 <div class="footer-logo">Élanor</div>
-                <div class="footer-tagline">Redefining elegance for a new generation</div>
+                <p class="footer-tagline">Redefining elegance for a new generation.</p>
             </div>
 
             <div class="footer-nav">
@@ -407,27 +206,28 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="SHOP.html">Shop</a></li>
-                    <li><a href="LOOKBOOK.html">LookBook</a></li>
+                    <li><a href="LOOKBOOK.html">Lookbook</a></li>
                     <li><a href="ABOUT.html">About</a></li>
                     <li><a href="CONTACT.html">Contact</a></li>
                 </ul>
             </div>
 
-            <div class="footer-newsletter">
+            <div>
                 <h4>Newsletter</h4>
-                <form>
-                    <input type="email" placeholder="Your email" class="newsletter-input" required>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" class="newsletter-input" aria-label="Email address for newsletter" required>
                     <button type="submit" class="newsletter-button">Subscribe</button>
                 </form>
+                <p class="newsletter-feedback" role="status" aria-live="polite"></p>
             </div>
 
-            <div class="footer-socials">
+            <div>
                 <h4>Follow Us</h4>
                 <div class="social-icons">
-                    <a href="#" title="Instagram">📷</a>
-                    <a href="#" title="Twitter">🐦</a>
-                    <a href="#" title="Facebook">📘</a>
-                    <a href="#" title="Pinterest">📌</a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">📷</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">🐦</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">📘</a>
+                    <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest">📌</a>
                 </div>
             </div>
         </div>
@@ -436,9 +236,11 @@
 
         <div class="footer-bottom">
             <span>&copy; 2025 Élanor. All rights reserved.</span>
-            <span><a href="#">Privacy Policy</a> | <a href="#">Terms</a></span>
+            <span><a href="ABOUT.html">Our Story</a> · <a href="CONTACT.html">Support</a></span>
         </div>
     </footer>
+
+    <script src="js/main.js" defer></script>
 </body>
 
 </html>
